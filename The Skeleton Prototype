@@ -1,0 +1,93 @@
+// ICT SBA2.cpp : This file contains the 'main' function. Program execution begins and ends there.
+//
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+//data package called performers
+struct performers {
+    string id;
+    string name;
+    int age;
+    char gender;
+    string instrument;
+};
+
+//array with 100 slots
+performers festivalList[100];
+
+//pointer for how many performers inputted and points to the next slot 
+int totalperformers = 0;
+
+//inputs performers info
+
+void addperformer() {
+    cout << "\n--- ADD NEW PERFORMER ---\n";
+
+    cout << "Enter Performer ID: ";
+    cin >> festivalList[totalperformers].id;
+
+    cout << "Enter Full Name: ";
+    cin.ignore();
+    //gets the whole line including spaces 
+    getline(cin, festivalList[totalperformers].name);
+
+    cout << "Enter Age: ";
+    cin >> festivalList[totalperformers].age;
+
+    cout << "Enter Gender (M/F): ";
+    cin >> festivalList[totalperformers].gender;
+
+    cout << "Enter Instrument: ";
+    cin >> festivalList[totalperformers].instrument;
+
+    //moves pointer to next slot
+    totalperformers++;
+
+    cout << "Performer saved to memory\n";
+}
+
+//function that displays performers info
+void displayperformers() {
+    cout << "\n--- REGISTERED PERFORMERS ---\n";
+
+    //instance where there are no performers
+    if (totalperformers == 0) {
+        cout << "No performers added yet \n";
+        return;
+    }
+
+    //displays the info of one performer and loops until it reaches the end
+    for (int i = 0; i < totalperformers; i++) {
+        cout << "ID: " << festivalList[i].id
+            << " | Name: " << festivalList[i].name
+            << " | Age: " << festivalList[i].age
+            << " | Instrument: " << festivalList[i].instrument << "\n";
+    }
+}
+
+//engine for menu for all choices
+int main() {
+    int choice = 0;
+
+
+    while (choice != 3) {
+        cout << "\nMain Menu:\n";
+        cout << "1. Add Performer\n";
+        cout << "2. View All Performers\n";
+        cout << "3. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            addperformer();
+        }
+        else if (choice == 2) {
+            displayperformers();
+        }
+    }
+    return 0;
+}
+
+
